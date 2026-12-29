@@ -1,0 +1,7 @@
+flowchart TD
+    A(["Load the React app"]) --> B["Select an account route"]
+    B --> C{"New visitor?"}
+    C -->|Yes| D["Show registration controls"]
+    C -->|No| E["Show the login form"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309

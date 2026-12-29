@@ -6,26 +6,23 @@ A Create React App exercise implementing login and sign-up form screens with Rea
 
 [Project guide and source map](./project.md)
 
+## Implementation notes
+
+The root route and sign-in route select the login view. The registration screen links back to sign-in. This is a navigation and form exercise with no server session or persisted user account.
+
+[Inspect App.js](./src/App.js)
+
 ## Routes
 
-```mermaid
-flowchart LR
-    Nav[Bootstrap navbar] --> Login["/ and /sign-in<br/>Sign In form"]
-    Nav --> Signup["/sign-up<br/>Sign Up form"]
-    Signup -.->|Already registered?| Login
-```
+![React-Login-Signup-page — Routes](docs/diagrams/readme-1.png)
+
+[Open full-size diagram](docs/diagrams/readme-1.png) · [Mermaid source](docs/diagrams/readme-1.mmd)
 
 ## Workflow and verification
 
-```mermaid
-flowchart TD
-    A(["Load the React app"]) --> B["Select an account route"]
-    B --> C{"New visitor?"}
-    C -->|Yes| D["Show registration controls"]
-    C -->|No| E["Show the login form"]
-    style A fill:#164e63,color:#fff,stroke:#0891b2
-    style C fill:#fef3c7,color:#78350f,stroke:#b45309
-```
+![React-Login-Signup-page — Workflow and verification](docs/diagrams/readme-2.png)
+
+[Open full-size diagram](docs/diagrams/readme-2.png) · [Mermaid source](docs/diagrams/readme-2.mmd)
 
 **Suggested check** — Navigate between forms and refresh each route. Check keyboard order and label associations. The screens alone do not establish a server session.
 
@@ -72,10 +69,6 @@ src/
 
 ## Component architecture
 
-```mermaid
-flowchart TD
-    A["Browser"] --> B["React Router"]
-    B --> C["Login component"]
-    B --> D["Signup component"]
-    style B fill:#164e63,color:#fff,stroke:#0891b2
-```
+![React-Login-Signup-page — Component architecture](docs/diagrams/readme-3.png)
+
+[Open full-size diagram](docs/diagrams/readme-3.png) · [Mermaid source](docs/diagrams/readme-3.mmd)
