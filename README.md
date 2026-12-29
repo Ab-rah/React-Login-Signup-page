@@ -4,6 +4,8 @@ A Create React App exercise implementing login and sign-up form screens with Rea
 
 > **Status:** Learning project (2024). Kept as an early React exercise; not a reusable auth component and not connected to any API.
 
+[Project guide and source map](./project.md)
+
 ## Routes
 
 ```mermaid
@@ -12,6 +14,20 @@ flowchart LR
     Nav --> Signup["/sign-up<br/>Sign Up form"]
     Signup -.->|Already registered?| Login
 ```
+
+## Workflow and verification
+
+```mermaid
+flowchart TD
+    A(["Load the React app"]) --> B["Select an account route"]
+    B --> C{"New visitor?"}
+    C -->|Yes| D["Show registration controls"]
+    C -->|No| E["Show the login form"]
+    style A fill:#164e63,color:#fff,stroke:#0891b2
+    style C fill:#fef3c7,color:#78350f,stroke:#b45309
+```
+
+**Suggested check** — Navigate between forms and refresh each route. Check keyboard order and label associations. The screens alone do not establish a server session.
 
 ## What's in it
 
@@ -53,3 +69,13 @@ src/
 - Two parallel implementations of the same screens are committed; one should be removed.
 - A duplicate `package.json`/`package-lock.json` pair sits inside `src/`, and the `homepage` field in the root `package.json` points at a different project's GitHub Pages URL — both are copy-over leftovers.
 - Labels are not programmatically associated with inputs in the routed forms.
+
+## Component architecture
+
+```mermaid
+flowchart TD
+    A["Browser"] --> B["React Router"]
+    B --> C["Login component"]
+    B --> D["Signup component"]
+    style B fill:#164e63,color:#fff,stroke:#0891b2
+```
